@@ -247,7 +247,7 @@ export async function POST(request) {
 
     const fileName = `${user.id}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
     const { error: uploadErr } = await supabase.storage
-      .from("map-files")
+      .from("map-sheets")
       .upload(fileName, file, {
         contentType: "text/plain",
         upsert: false,
